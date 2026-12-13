@@ -2,6 +2,16 @@
 
 A modern quiz application built with **React**, **Vite**, and **Tailwind CSS**. The application fetches trivia questions from the Open Trivia Database API and provides an interactive quiz experience with authentication, timer, progress tracking, and quiz resume functionality.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/react-quiz-app-1.webp" width="100%" alt="React Quiz App" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/react-quiz-app-2.webp" width="49%" alt="React Quiz App" />
+  <img src="docs/screenshots/react-quiz-app-3.webp" width="49%" alt="React Quiz App" />
+</p>
+
 ## ✨ Features
 
 * 🔐 Simple Login Authentication
