@@ -1,6 +1,10 @@
-# 🧠 Quiz App
+**English** | [Bahasa Indonesia](README.id.md)
 
-A modern quiz application built with **React**, **Vite**, and **Tailwind CSS**. The application fetches trivia questions from the Open Trivia Database API and provides an interactive quiz experience with authentication, timer, progress tracking, and quiz resume functionality.
+# React Quiz App
+
+A web quiz built with React. After a simple login, the user answers 10 multiple-choice trivia questions fetched from the [Open Trivia Database](https://opentdb.com/) API, one question per screen, against a 5-minute countdown. At the end the app shows the score, a grade, and a review of every answer.
+
+It was made as an assessment task for a Frontend Developer Intern position. The task checklist is kept in `task.md` (in Indonesian).
 
 ## Screenshots
 
@@ -12,156 +16,55 @@ A modern quiz application built with **React**, **Vite**, and **Tailwind CSS**. 
   <img src="docs/screenshots/react-quiz-app-3.webp" width="49%" alt="React Quiz App" />
 </p>
 
-## ✨ Features
+## Features
 
-* 🔐 Simple Login Authentication
-* 🌐 Fetch Questions from Open Trivia DB API
-* 📝 One Question Per Page
-* ⚡ Automatic Next Question After Answer Selection
-* 📊 Quiz Progress Tracking
-* ⏱️ Countdown Timer
-* 🏆 Quiz Result Summary
-* 💾 Resume Quiz Using LocalStorage
-* 📱 Responsive Design
-* 🎨 Modern UI with Tailwind CSS
+- Login page that accepts any non-empty username and password. There is no real authentication: the login state and the username are kept in `localStorage`, and the quiz and result pages are protected by a route guard.
+- 10 multiple-choice questions fetched from the Open Trivia DB API. HTML entities in the API response are decoded, and the answer options are shuffled.
+- One question per page. Choosing an answer moves to the next question automatically.
+- Progress bar, question counter, answered counter, and a 5-minute countdown. When the time runs out, the quiz ends and the answers given so far are scored.
+- Result page with correct, wrong, and unanswered counts, a percentage score, a grade (Excellent, Good, Fair, Try Again), and a review card for each question that shows the chosen answer and, for wrong answers, the correct one.
+- Resume support: progress (questions, current index, answers, time left) is saved in `localStorage` on every change. When the quiz page is opened again, a dialog asks whether to resume or start fresh.
+- Logout confirmation dialog, restart button, loading state, and an error state with a retry button.
+- Responsive layout.
 
----
+## Tech stack
 
-## 🛠️ Tech Stack
+- React 19 with Vite
+- React Router DOM
+- Axios
+- Tailwind CSS 4
+- Open Trivia DB API
+- ESLint
 
-* React
-* Vite
-* React Router DOM
-* Axios
-* Tailwind CSS
-* LocalStorage API
-* Open Trivia DB API
+## Project structure
 
----
-
-## 📂 Project Structure
-
-```text
-src
-├── assets
-├── pages
-│   ├── LoginPage.jsx
-│   ├── QuizPage.jsx
-│   └── ResultPage.jsx
-│
-├── components
-│   ├── Timer.jsx
-│   ├── ProgressBar.jsx
-│   └── QuestionCard.jsx
-│
-├── services
-│   └── triviaApi.js
-│
-├── hooks
-├── utils
-├── context
-│
-├── App.jsx
-└── main.jsx
+```
+src/
+  components/ProtectedRoute.jsx   redirects to /login when not logged in
+  pages/
+    LoginPage.jsx
+    QuizPage.jsx                  fetching, timer, progress, resume, logout
+    ResultPage.jsx                score, grade, review
+  services/triviaApi.js           Axios call to opentdb.com
+  utils/                          decodeHtml, shuffle
+  App.jsx, main.jsx, index.css
+task.md                           assessment checklist (Indonesian)
 ```
 
----
+## Getting started
 
-## 🚀 Installation
-
-Clone repository:
-
-```bash
-git clone https://github.com/your-username/quiz-app.git
-```
-
-Move into project directory:
-
-```bash
-cd quiz-app
-```
-
-Install dependencies:
+Prerequisites: Node.js and npm.
 
 ```bash
 npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build
+npm run preview   # preview the build
+npm run lint      # ESLint
 ```
 
-Run development server:
+An internet connection is required to fetch questions from `https://opentdb.com/api.php?amount=10&type=multiple`.
 
-```bash
-npm run dev
-```
+## Context
 
-Open:
-
-```text
-http://localhost:5173
-```
-
----
-
-## 📖 Usage
-
-1. Login using any valid username and password.
-2. Start the quiz.
-3. Answer questions one by one.
-4. Monitor your progress and remaining time.
-5. View your final score after completing the quiz or when the timer expires.
-6. Resume your quiz if the browser is accidentally closed.
-
----
-
-## 🌐 API Reference
-
-Open Trivia Database
-
-Endpoint:
-
-```http
-https://opentdb.com/api.php?amount=10&type=multiple
-```
-
-Documentation:
-
-https://opentdb.com/
-
----
-
-## 📸 Screenshots
-
-### Login Page
-
-Add screenshot here
-
-### Quiz Page
-
-Add screenshot here
-
-### Result Page
-
-Add screenshot here
-
----
-
-## 🎥 Demo Video
-
-Loom Recording:
-
-Add your Loom link here
-
----
-
-## 👨‍💻 Author
-
-Dimas Brotowali
-
-GitHub:
-https://github.com/your-github-username
-
----
-
-## 📄 License
-
-This project was created for Frontend Developer Internship Assessment purposes.
-# react-quiz-app
+Frontend Developer Intern assessment task. No automated tests are included.
